@@ -4,8 +4,8 @@
 import streamlit as st
 
 import state
-from provided import chat_panel, implemented, load_agent
-from ui import alert_banner
+from provided import implemented, load_agent
+from ui import alert_banner, chat_panel, copilot_enabled
 
 main, side = st.columns([5, 3], gap="large")
 with side:
@@ -14,6 +14,10 @@ with side:
 main.title("MEMORY")
 with main:
     alert_banner()
+    if copilot_enabled():
+        from copilot_panel import show_memory
+        show_memory()
+        st.stop()
 
 agent = load_agent()
 

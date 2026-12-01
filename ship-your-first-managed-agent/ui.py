@@ -2,13 +2,37 @@
 # SPDX-License-Identifier: Apache-2.0
 """Tiny shared UI helpers — load CSS and render the open pages."""
 import json
+import os
 from html import escape
 from pathlib import Path
 
 import streamlit as st
 
+from provided import chat_panel as _managed_chat_panel
+
 _ROOT = Path(__file__).parent
 INCIDENTS = json.loads((_ROOT / "data" / "incidents.json").read_text())
+
+
+def copilot_enabled() -> bool:
+    backend = os.environ.get("SRE_BACKEND", "anthropic")
+    if backend not in ("anthropic", "copilot"):
+        st.error("Set SRE_BACKEND to 'anthropic' or 'copilot'.")
+        st.stop()
+    return backend == "copilot"
+
+
+def chat_panel(wide: bool = False):
+    if not copilot_enabled():
+        return _managed_chat_panel(wide=wide)
+    try:
+        from copilot_panel import chat_panel as show_copilot
+    except ModuleNotFoundError as exc:
+        if exc.name not in {"copilot", "reportlab"}:
+            raise
+        st.error("Install the Copilot backend: python -m pip install -r requirements-copilot.txt")
+        st.stop()
+    show_copilot(wide=wide)
 
 
 def inject_style():

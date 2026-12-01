@@ -6,4 +6,5 @@ __pycache__/
 data/app.log
 .claude/
 .sre-state.json
+.sre-copilot/
 outputs/

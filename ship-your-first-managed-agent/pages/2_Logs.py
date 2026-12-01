@@ -5,8 +5,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from ui import alert_banner
-from provided import chat_panel
+from ui import alert_banner, chat_panel
 
 main, side = st.columns([5, 3], gap="large")
 with side:

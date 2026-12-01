@@ -7,8 +7,7 @@ from pathlib import Path
 import plotly.graph_objects as go
 import streamlit as st
 
-from ui import alert_banner, PLOTLY_LAYOUT
-from provided import chat_panel
+from ui import alert_banner, PLOTLY_LAYOUT, chat_panel
 
 main, side = st.columns([5, 3], gap="large")
 with side:

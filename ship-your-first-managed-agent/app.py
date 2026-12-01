@@ -5,8 +5,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from ui import INCIDENTS, inject_style, alert_banner
-from provided import chat_panel
+from ui import INCIDENTS, inject_style, alert_banner, chat_panel
 
 st.set_page_config(page_title="On-call · 3 pages open", page_icon="▮", layout="wide")
 inject_style()

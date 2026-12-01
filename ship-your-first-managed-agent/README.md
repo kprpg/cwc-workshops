@@ -26,6 +26,8 @@ You do it in four parts on [Claude Managed Agents](https://platform.claude.com/d
 
 ## Setup
 
+Use the [Copilot backend](#alternative-run-with-github-copilot) below if you have GitHub Copilot but no Anthropic API key.
+
 You need Python **3.10+**, [Claude Code](https://claude.com/claude-code) and an Anthropic API key. In a workshop, the organiser gives you the key.
 
 ```bash
@@ -45,6 +47,29 @@ streamlit run app.py
 The dashboard opens at `localhost:8501`. Click around: Metrics, Logs and Deploys all work. The SRE Agent panel says *"agent offline"*.
 
 Now open Claude Code in this directory, in a second terminal.
+
+### Alternative: run with GitHub Copilot
+
+The same dashboard has a local backend built with the [Microsoft Copilot SDK](https://github.com/microsoft/copilot-sdk).
+It uses Python **3.11+** and your signed-in [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/install-copilot-cli) account. No `ANTHROPIC_API_KEY` or `.env` file is needed.
+
+From `ship-your-first-managed-agent`, in PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-copilot.txt
+copilot login
+$env:SRE_BACKEND = "copilot"
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
+```
+
+In Bash, use `.venv/bin/python` in place of `.\.venv\Scripts\python.exe` and `export SRE_BACKEND=copilot`.
+The SDK downloads its matching runtime on first use. Both roles default to `claude-sonnet-5.5`.
+If needed, set `SRE_COPILOT_MODEL` and `SRE_COPILOT_INVESTIGATOR_MODEL` to Copilot model IDs enabled for your account (for example `claude-opus-5.5`). Copilot usage limits and organization policies apply.
+
+Select **New session** and ask what caused the checkout latency spike. To exercise delegation, ask the agent to investigate all three pages; the investigator reports appear below the chat. The **Memory** page shows team history and the agent's notes. Ask **Write the postmortem PDF** for a download.
+
+All four capabilities are enabled in Copilot mode. Instead of a Claude Managed Agents sandbox, Copilot calls narrowly scoped tools over the workshop's mock data and renders PDFs locally from dashboard metrics. Sessions, notebook notes, and PDFs are stored in the ignored `.sre-copilot/` directory. Run this dashboard locally under your own account, not as a shared service. `check.py`, `cleanup.py`, and the four exercises below are for the original Anthropic backend.
 
 ## Part 1: one agent (10 min)
 

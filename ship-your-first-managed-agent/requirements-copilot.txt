@@ -1,0 +1,4 @@
+-r requirements.txt
+microsoft-copilot-sdk==2.0.1
+pydantic>=2,<3
+reportlab==5.1.0
